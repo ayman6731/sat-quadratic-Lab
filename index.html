@@ -1,766 +1,258 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAT Quadratic Functions &amp; Graphing Lab | International Track</title>
-  <style>
-    :root {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-2: #070d1f;
-      --plot-bg: #040814;
-      --border: #1e293b;
-      --border-soft: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --indigo: #6366f1;
-      --indigo-l: #a5b4fc;
-      --cyan: #22d3ee;
-      --amber: #fbbf24;
-      --emerald: #34d399;
-      --rose: #fb7185;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.45;
-    }
-
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .header-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand h1 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #818cf8, #22d3ee, #fbbf24);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .brand p {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .badges {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .track-badge {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .teacher-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid rgba(99, 102, 241, 0.45);
-      padding: 4px 12px 4px 5px;
-      border-radius: 999px;
-    }
-
-    .teacher-photo {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--amber);
-    }
-
-    .teacher-initials {
-      display: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #4f46e5, #0891b2);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--amber);
-    }
-
-    .teacher-meta strong {
-      display: block;
-      font-size: 0.72rem;
-      color: #c7d2fe;
-      line-height: 1.15;
-    }
-
-    .teacher-meta span {
-      display: block;
-      font-size: 0.62rem;
-      color: var(--emerald);
-      font-weight: 600;
-    }
-
-    /* Main Workspace */
-    main.workspace {
-      max-width: 1260px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      flex: 1;
-    }
-
-    @media (min-width: 980px) {
-      main.workspace {
-        grid-template-columns: 350px 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .controls-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      justify-content: space-between;
-    }
-
-    .main-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2, .section-head h3 {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .btn {
-      border: none;
-      cursor: pointer;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.74rem;
-      padding: 6px 11px;
-      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-ghost { background: #1e293b; color: #cbd5e1; }
-    .btn-ghost:hover:not(:disabled) { background: #334155; }
-    .btn-indigo { background: #4f46e5; color: #fff; }
-    .btn-indigo:hover:not(:disabled) { background: #6366f1; }
-    .btn-emerald { background: #059669; color: #fff; width: 100%; padding: 8px; font-size: 0.78rem; }
-    .btn-emerald:hover:not(:disabled) { background: #10b981; }
-
-    /* Equation Box */
-    .eq-box {
-      background: var(--bg);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .eq-label {
-      font-size: 0.64rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .eq-main {
-      font-size: 1.28rem;
-      font-weight: 700;
-      color: var(--indigo-l);
-      word-break: break-word;
-    }
-
-    .eq-divider {
-      border-top: 1px solid var(--border);
-      margin: 8px 0 6px;
-    }
-
-    .eq-std {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--cyan);
-    }
-
-    .deg-note {
-      display: none;
-      margin-top: 6px;
-      font-size: 0.7rem;
-      color: var(--amber);
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 6px;
-      padding: 4px 8px;
-    }
-
-    /* Sliders */
-    .slider-group { margin-bottom: 12px; }
-    .slider-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      margin-bottom: 4px;
-    }
-
-    .val-pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 9px;
-      font-weight: 700;
-      min-width: 40px;
-      text-align: center;
-    }
-
-    .c-rose { color: var(--rose); }
-    .c-amber { color: var(--amber); }
-    .c-cyan { color: var(--cyan); }
-    .c-emerald { color: var(--emerald); }
-    .c-indigo { color: var(--indigo-l); }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 7px;
-      background: #1e293b;
-      border-radius: 999px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid #020617;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid #020617;
-      cursor: pointer;
-    }
-
-    #sliderA::-webkit-slider-thumb { background: var(--rose); }
-    #sliderA::-moz-range-thumb { background: var(--rose); }
-    #sliderH::-webkit-slider-thumb { background: var(--amber); }
-    #sliderH::-moz-range-thumb { background: var(--amber); }
-    #sliderK::-webkit-slider-thumb { background: var(--cyan); }
-    #sliderK::-moz-range-thumb { background: var(--cyan); }
-
-    .slider-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.65rem;
-      color: var(--dim);
-      margin-top: 2px;
-    }
-
-    /* Properties */
-    .props-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.74rem;
-    }
-
-    .prop-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px dashed rgba(51, 65, 85, 0.45);
-      padding-bottom: 4px;
-    }
-
-    .prop-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .prop-row .label { color: var(--muted); }
-    .prop-row .value { font-weight: 700; text-align: right; }
-
-    /* Challenge Box */
-    .challenge-box {
-      background: rgba(49, 46, 129, 0.35);
-      border: 1px solid rgba(99, 102, 241, 0.42);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .challenge-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .challenge-head h3 { font-size: 0.8rem; color: #c7d2fe; }
-
-    .challenge-text {
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      margin-bottom: 9px;
-      line-height: 1.5;
-    }
-
-    .challenge-result {
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 600;
-      margin-top: 8px;
-      min-height: 18px;
-    }
-
-    /* Graph Card */
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      align-items: center;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .swatch-line {
-      width: 18px;
-      height: 0;
-      border-top: 2px solid #38bdf8;
-      display: inline-block;
-    }
-
-    .swatch-parent { border-top: 2px dashed #64748b; }
-    .swatch-axis { border-top: 2px dashed #818cf8; }
-    .swatch-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .canvas-wrap {
-      width: 100%;
-      height: 340px;
-      background: var(--plot-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    canvas#parabolaCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Table of Values */
-    .table-section {
-      margin-top: 12px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    .table-title {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 7px;
-      display: block;
-    }
-
-    .table-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-
-    .t-cell {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-    }
-
-    .t-cell.vertex-cell {
-      background: rgba(79, 70, 229, 0.2);
-      border-color: rgba(52, 211, 153, 0.55);
-    }
-
-    .t-x {
-      display: block;
-      font-size: 0.66rem;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .t-y {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--indigo-l);
-    }
-
-    .vertex-cell .t-x,
-    .vertex-cell .t-y { color: var(--emerald); }
-
-    /* SAT Practice Hub */
-    .score-pill {
-      background: var(--bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .quiz-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .q-dots {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .q-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .q-dot.active { outline: 2px solid var(--amber); outline-offset: 1px; color: #fff; }
-    .q-dot.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--emerald); color: var(--emerald); }
-    .q-dot.retry { background: rgba(34, 211, 238, 0.2); border-color: var(--cyan); color: var(--cyan); }
-    .q-dot.partial { background: rgba(251, 191, 36, 0.2); border-color: var(--amber); color: var(--amber); }
-    .q-dot.missed { background: rgba(251, 113, 133, 0.22); border-color: var(--rose); color: var(--rose); }
-
-    .q-text {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 10px;
-      line-height: 1.55;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .options-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .opt-btn {
-      background: var(--bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 9px 11px;
-      text-align: left;
-      color: #e2e8f0;
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .opt-btn:hover:not(:disabled) {
-      background: #1e293b;
-      border-color: var(--indigo);
-    }
-
-    .opt-btn:disabled { cursor: default; }
-    .opt-btn.opt-correct {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--emerald);
-      color: #a7f3d0;
-    }
-
-    .opt-btn.opt-wrong {
-      background: rgba(251, 113, 133, 0.16);
-      border-color: var(--rose);
-      color: #fecdd3;
-      text-decoration: line-through;
-    }
-
-    .feedback-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.76rem;
-      line-height: 1.5;
-      min-height: 44px;
-      color: var(--muted);
-    }
-
-    .warn-box {
-      display: none;
-      margin-top: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.74rem;
-      color: #fde68a;
-    }
-
-    .warn-jumps {
-      display: inline-flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    .jump-btn {
-      background: #b45309;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      padding: 2px 7px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Summary Panel */
-    .summary-box {
-      display: none;
-      text-align: center;
-      padding: 16px 10px;
-    }
-
-    .summary-score {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--emerald);
-      margin: 4px 0;
-    }
-
-    .summary-stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0;
-      font-size: 0.75rem;
-    }
-
-    .stat-chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-    }
-
-    .summary-actions {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 10px 14px;
-      font-size: 0.73rem;
-      color: var(--muted);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT Quadratic Functions &amp; Graphing Lab | International Track</title>
+<style>
+:root{--bg:#020617;--s:#0f172a;--s2:#070d1f;--p:#040814;--b:#1e293b;--bs:#334155;--t:#f1f5f9;--m:#94a3b8;--d:#64748b;--in:#6366f1;--il:#a5b4fc;--cy:#22d3ee;--am:#fbbf24;--em:#34d399;--ro:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;line-height:1.45}
+header{background:var(--s);border-bottom:1px solid var(--b);padding:12px 20px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.hi{max-width:1260px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand h1{font-size:1.18rem;font-weight:700;background:linear-gradient(90deg,#818cf8,#22d3ee,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{font-size:.76rem;color:var(--m);margin-top:2px}
+.badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:#fcd34d;padding:5px 11px;border-radius:999px;font-size:.72rem;font-weight:600}
+.tch{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid rgba(99,102,241,.45);padding:4px 12px 4px 5px;border-radius:999px}
+.tp{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--am)}
+.ti{display:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff;font-size:.7rem;font-weight:700;align-items:center;justify-content:center;border:2px solid var(--am)}
+.tm strong{display:block;font-size:.72rem;color:#c7d2fe;line-height:1.15}
+.tm span{display:block;font-size:.62rem;color:var(--em);font-weight:600}
+main.ws{max-width:1260px;width:100%;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr;gap:16px;flex:1}
+@media(min-width:980px){main.ws{grid-template-columns:350px 1fr}}
+.card{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.ctrl{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.mc{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--b);padding-bottom:8px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.sh h2,.sh h3{font-size:.9rem;font-weight:700}
+.btn{border:none;cursor:pointer;border-radius:8px;font-weight:600;font-size:.74rem;padding:6px 11px;transition:background .15s,opacity .15s}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bg{background:#1e293b;color:#cbd5e1}.bg:hover:not(:disabled){background:#334155}
+.bi{background:#4f46e5;color:#fff}.bi:hover:not(:disabled){background:#6366f1}
+.be{background:#059669;color:#fff;width:100%;padding:8px;font-size:.78rem}.be:hover:not(:disabled){background:#10b981}
+.eqb{background:var(--bg);border:1px solid rgba(99,102,241,.4);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px}
+.eql{font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--m);display:block;margin-bottom:2px}
+.eqm{font-size:1.28rem;font-weight:700;color:var(--il);word-break:break-word}
+.eqd{border-top:1px solid var(--b);margin:8px 0 6px}
+.eqs{font-size:.92rem;font-weight:600;color:var(--cy)}
+.dn{display:none;margin-top:6px;font-size:.7rem;color:var(--am);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:6px;padding:4px 8px}
+.sg{margin-bottom:12px}.st{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;margin-bottom:4px}
+.vp{background:var(--bg);border:1px solid var(--b);border-radius:6px;padding:2px 9px;font-weight:700;min-width:40px;text-align:center}
+.c-ro{color:var(--ro)}.c-am{color:var(--am)}.c-cy{color:var(--cy)}.c-em{color:var(--em)}.c-il{color:var(--il)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:7px;background:#1e293b;border-radius:999px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid #020617;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:2px solid #020617;cursor:pointer}
+#sA::-webkit-slider-thumb,#sA::-moz-range-thumb{background:var(--ro)}
+#sH::-webkit-slider-thumb,#sH::-moz-range-thumb{background:var(--am)}
+#sK::-webkit-slider-thumb,#sK::-moz-range-thumb{background:var(--cy)}
+.sc{display:flex;justify-content:space-between;font-size:.65rem;color:var(--d);margin-top:2px}
+.pb{background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.74rem}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed rgba(51,65,85,.45);padding-bottom:4px}
+.pr:last-child{border-bottom:none;padding-bottom:0}.pr .l{color:var(--m)}.pr .v{font-weight:700;text-align:right}
+.cb{background:rgba(49,46,129,.35);border:1px solid rgba(99,102,241,.42);border-radius:12px;padding:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch h3{font-size:.8rem;color:#c7d2fe}
+.ct{font-size:.76rem;color:#cbd5e1;margin-bottom:9px}.cr{text-align:center;font-size:.74rem;font-weight:600;margin-top:8px;min-height:18px}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:.7rem;color:var(--m);margin-bottom:8px;align-items:center}
+.li{display:inline-flex;align-items:center;gap:5px}
+.sl{width:18px;height:0;border-top:2px solid #38bdf8;display:inline-block}.sp{border-top:2px dashed #64748b}.sa{border-top:2px dashed #818cf8}
+.sd{width:9px;height:9px;border-radius:50%;display:inline-block}
+.cw{width:100%;height:340px;background:var(--p);border:1px solid var(--b);border-radius:12px;overflow:hidden}
+canvas#cv{width:100%;height:100%;display:block}
+.ts{margin-top:12px;border-top:1px solid var(--b);padding-top:10px}
+.tt{font-size:.74rem;font-weight:600;color:var(--m);margin-bottom:7px;display:block}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.tc{background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:6px 4px}
+.tc.vc{background:rgba(79,70,229,.2);border-color:rgba(52,211,153,.55)}
+.tx{display:block;font-size:.66rem;color:var(--m);margin-bottom:2px}.ty{display:block;font-size:.84rem;font-weight:700;color:var(--il)}
+.vc .tx,.vc .ty{color:var(--em)}
+.pill{background:var(--bg);border:1px solid var(--bs);border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:600;color:#e2e8f0}
+.qn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qd{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.dot{width:26px;height:26px;border-radius:7px;border:1px solid var(--bs);background:var(--bg);color:var(--m);font-size:.72rem;font-weight:700;cursor:pointer}
+.dot.active{outline:2px solid var(--am);outline-offset:1px;color:#fff}
+.dot.correct{background:rgba(16,185,129,.25);border-color:var(--em);color:var(--em)}
+.dot.retry{background:rgba(34,211,238,.2);border-color:var(--cy);color:var(--cy)}
+.dot.partial{background:rgba(251,191,36,.2);border-color:var(--am);color:var(--am)}
+.dot.missed{background:rgba(251,113,133,.22);border-color:var(--ro);color:var(--ro)}
+.qt{font-size:.84rem;font-weight:600;color:#e2e8f0;margin-bottom:10px;line-height:1.55}
+.og{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+@media(min-width:600px){.og{grid-template-columns:1fr 1fr}}
+.ob{background:var(--bg);border:1px solid var(--bs);border-radius:9px;padding:9px 11px;text-align:left;color:#e2e8f0;font-size:.78rem;font-weight:500;cursor:pointer}
+.ob:hover:not(:disabled){background:#1e293b;border-color:var(--in)}.ob:disabled{cursor:default}
+.ob.ok{background:rgba(16,185,129,.18);border-color:var(--em);color:#a7f3d0}
+.ob.no{background:rgba(251,113,133,.16);border-color:var(--ro);color:#fecdd3;text-decoration:line-through}
+.fb{background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:10px 12px;font-size:.76rem;line-height:1.5;min-height:44px;color:var(--m)}
+.wb{display:none;margin-top:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:9px;padding:8px 10px;font-size:.74rem;color:#fde68a}
+.wj{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:6px;vertical-align:middle}
+.jb{background:#b45309;color:#fff;border:none;border-radius:5px;padding:2px 7px;font-size:.7rem;font-weight:700;cursor:pointer}
+.sb{display:none;text-align:center;padding:16px 10px}
+.ss{font-size:1.9rem;font-weight:800;color:var(--em);margin:4px 0}
+.strow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0;font-size:.75rem}
+.chip{background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:6px 12px}
+.sa2{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{background:var(--s);border-top:1px solid var(--b);text-align:center;padding:10px 14px;font-size:.73rem;color:var(--m)}
+</style>
 </head>
 <body>
+<header><div class="hi">
+<div class="brand"><h1>SAT Quadratic Functions &amp; Graphing Lab</h1><p>Interactive Algebra II &amp; SAT Transformations Lab | f(x) = a(x &minus; h)<sup>2</sup> + k</p></div>
+<div class="badges"><div class="tb">International Track</div>
+<div class="tch"><img src="IMG_20250226_225019_829.jpg" alt="Mr. Ayman Saber" class="tp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="ti">AS</span><div class="tm"><strong>Mr. Ayman Saber</strong><span>Master Teacher</span></div></div>
+</div></div></header>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>SAT Quadratic Functions &amp; Graphing Lab</h1>
-        <p>Interactive Algebra II &amp; SAT Transformations Lab | f(x) = a(x &minus; h)<sup>2</sup> + k</p>
-      </div>
-      <div class="badges">
-        <div class="track-badge">International Track</div>
-        <div class="teacher-badge">
-          <img src="IMG_20250226_225019_829.jpg" alt="Mr. Ayman Saber" class="teacher-photo"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <span class="teacher-initials">AS</span>
-          <div class="teacher-meta">
-            <strong>Mr. Ayman Saber</strong>
-            <span>Master Teacher</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+<main class="ws">
+<section class="card ctrl"><div>
+<div class="sh"><h2 class="c-em">Transformation Controls</h2><button class="btn bg" onclick="rst()">Reset</button></div>
+<div class="eqb">
+<span class="eql">Vertex Form Equation</span><div id="eqV" class="eqm">f(x) = x<sup>2</sup></div>
+<div class="eqd"></div>
+<span class="eql">Standard Form (ax<sup>2</sup> + bx + c)</span><div id="eqS" class="eqs">f(x) = x<sup>2</sup></div>
+<div id="dNote" class="dn">When <strong>a = 0</strong>, the graph is a constant line (not a parabola).</div>
+</div>
+<div class="sg"><div class="st"><span>Stretch / Reflection (<strong class="c-ro">a</strong>)</span><span id="vA" class="vp c-ro">1</span></div>
+<input id="sA" type="range" min="-3" max="3" step="0.5" value="1"><div class="sc"><span>Reflect (&minus;3)</span><span>0</span><span>Stretch (+3)</span></div></div>
+<div class="sg"><div class="st"><span>Horizontal Shift (<strong class="c-am">h</strong>)</span><span id="vH" class="vp c-am">0</span></div>
+<input id="sH" type="range" min="-6" max="6" step="1" value="0"><div class="sc"><span>Left (&minus;6)</span><span>Origin (0)</span><span>Right (+6)</span></div></div>
+<div class="sg"><div class="st"><span>Vertical Shift (<strong class="c-cy">k</strong>)</span><span id="vK" class="vp c-cy">0</span></div>
+<input id="sK" type="range" min="-6" max="6" step="1" value="0"><div class="sc"><span>Down (&minus;6)</span><span>Origin (0)</span><span>Up (+6)</span></div></div>
+<div class="pb">
+<div class="pr"><span class="l">Vertex (h, k):</span><span id="pV" class="v c-em">(0, 0)</span></div>
+<div class="pr"><span class="l">Axis of Symmetry:</span><span id="pAx" class="v c-il">x = 0</span></div>
+<div class="pr"><span class="l">Min / Max Value:</span><span id="pMM" class="v c-cy">Min: y = 0</span></div>
+<div class="pr"><span class="l">Opening &amp; Shape:</span><span id="pSh" class="v">Opens up, standard width</span></div>
+<div class="pr"><span class="l">Real Roots (x-int):</span><span id="pR" class="v c-am">x = 0 (double)</span></div>
+<div class="pr"><span class="l">y-intercept:</span><span id="pY" class="v">(0, 0)</span></div>
+</div></div>
+<div class="cb">
+<div class="ch"><h3>Lab Challenge</h3><button class="btn bi" onclick="newCh()">New Task</button></div>
+<p class="ct">Target: Set <strong class="c-ro">a = <span id="tA">-2</span></strong> and Vertex <strong class="c-am"><span id="tV">(1, 5)</span></strong></p>
+<button class="btn be" onclick="chkCh()">Verify Answer</button>
+<div id="cRes" class="cr"></div>
+</div></section>
 
-  <main class="workspace">
+<div class="mc">
+<section class="card">
+<div class="lg">
+<span class="li"><span class="sl sp"></span> y = x<sup>2</sup> (Parent)</span>
+<span class="li"><span class="sl" id="lgC"></span> f(x)</span>
+<span class="li"><span class="sl sa"></span> Axis (x = h)</span>
+<span class="li"><span class="sd" style="background:#34d399"></span> Vertex (h, k)</span>
+<span class="li"><span class="sd" style="background:#fbbf24"></span> Real Roots</span>
+</div>
+<div class="cw"><canvas id="cv"></canvas></div>
+<div class="ts"><span class="tt">Live Table of Values around x = h</span>
+<div class="tg">
+<div class="tc"><span class="tx" id="tx1">x = -2</span><span class="ty" id="ty1">4</span></div>
+<div class="tc"><span class="tx" id="tx2">x = -1</span><span class="ty" id="ty2">1</span></div>
+<div class="tc vc"><span class="tx" id="tx3">Vertex (0)</span><span class="ty" id="ty3">0</span></div>
+<div class="tc"><span class="tx" id="tx4">x = 1</span><span class="ty" id="ty4">1</span></div>
+<div class="tc"><span class="tx" id="tx5">x = 2</span><span class="ty" id="ty5">4</span></div>
+</div></div></section>
 
-    <!-- Left Controls Column -->
-    <section class="card controls-col">
-      <div>
-        <div class="section-head">
-          <h2 class="c-emerald">Transformation Controls</h2>
-          <button class="btn btn-ghost" onclick="resetValues()">Reset</button>
-        </div>
+<section class="card">
+<div class="sh"><h3 class="c-am">SAT Practice Hub (Vertex Form, a &amp; Min/Max)</h3><span id="sp" class="pill">Answered: 0 / 7 &middot; 1st-Try Score: 0 / 7</span></div>
+<div class="qn"><button id="prevB" class="btn bg" onclick="go(-1)">&larr; Prev</button><div id="dots" class="qd"></div><button id="nextB" class="btn bi" onclick="go(1)">Next &rarr;</button></div>
+<div id="qBody"><p id="qTxt" class="qt"></p><div id="qOpt" class="og"></div><div id="qFb" class="fb"></div><div id="qWarn" class="wb"></div></div>
+<div id="qSum" class="sb">
+<h4 id="sumT" class="c-em" style="font-size:1.05rem">Challenge Complete</h4>
+<div id="sumS" class="ss">0 / 7</div>
+<p id="sumM" style="font-size:.8rem;color:#cbd5e1;margin-top:4px"></p>
+<div class="strow">
+<div class="chip"><span class="c-em">1st-Try Correct:</span> <strong id="st1">0</strong></div>
+<div class="chip"><span class="c-cy">Solved on 2nd Try:</span> <strong id="st2">0</strong></div>
+<div class="chip"><span class="c-ro">Reviewed (2 Misses):</span> <strong id="st3">0</strong></div>
+</div>
+<div class="sa2"><button class="btn bg" onclick="revQ()">Review Answers</button><button class="btn bi" onclick="rstQ()">Restart Challenge</button></div>
+</div></section>
+</div></main>
 
-        <!-- Equations Display -->
-        <div class="eq-box">
-          <span class="eq-label">Vertex Form Equation</span>
-          <div id="equationDisplay" class="eq-main">f(x) = x<sup>2</sup></div>
-          <div class="eq-divider"></div>
-          <span class="eq-label">Standard Form (ax<sup>2</sup> + bx + c)</span>
-          <div id="standardDisplay" class="eq-std">f(x) = x<sup>2</sup></div>
-          <div id="degenerateNote" class="deg-note">
-            Note: When <strong>a = 0</strong>, the graph is a constant line (not a parabola).
-          </div>
-        </div>
+<footer>Math: More Than Numbers | الرياضيات متعة ومعنى &copy; 2026 &mdash; Designed by Mr. Ayman Saber</footer>
 
-        <!-- Slider a -->
-        <div class="slider-group">
-          <div class="slider-top">
-            <span>Stretch / Reflection (<strong class="c-rose">a</strong>)</span>
-            <span id="valA" class="val-pill c-rose">1</span>
-          </div>
-          <input id="sliderA" type="range" min="-3" max="3" step="0.5" value="1">
-          <div class="slider-scale"><span>Reflect (&minus;3)</span><span>0</span><span>Stretch (+3)</span></div>
-        </div>
-
-        <!-- Slider h -->
-        <div class="slider-group">
-          <div class="slider-top">
-            <span>Horizontal Shift (<strong class="c-amber">h</strong>)</span>
-            <span id="valH" class="val-pill c-amber">0</span>
-          </div>
-          <input id="sliderH" type="range" min="-6" max="6" step="1" value="0">
-          <div class="slider-scale"><span>Left (&minus;6)</span><span>Origin (0)</span><span>Right (+6)</span></div>
-        </div>
-
-        <!-- Slider k -->
-        <div class="slider-group">
-          <div class="slider-top">
-            <span>Vertical Shift (<strong class="c-cyan">k</strong>)</span>
-            <span id="valK" class="val-pill c-cyan">0</span>
-          </div>
-          <input id="sliderK" type="range" min="-6" max="6" step="1" value="0">
-          <div class="slider-scale"><span>Down (&minus;6)</span><span>Origin (0)</span><span>Up (+6)</span></div>
-        </div>
-
-        <!-- Properties -->
-        <div class="props-box">
-          <div class="prop-row">
-            <span class="label">Vertex (h, k):</span>
-            <span id="vertexPoint" class="value c-emerald">(0, 0)</span>
-          </div>
-          <div class="prop-row">
-            <span class="label">Axis of Symmetry:</span>
-            <span id="axisSymmetry" class="value c-indigo">x = 0</span>
-          </div>
-          <div class="prop-row">
-            <span class="label">Min / Max Value:</span>
-            <span id="minMaxVal" class="value c-cyan">Min: y = 0</span>
-          </div>
-          <div class="prop-row">
-            <span class="label">Opening &amp; Shape:</span>
-            <span id="shapeDesc" class="value">Opens up, standard width</span>
-          </div>
-          <div class="prop-row">
-            <span class="label">Real Roots (x-int):</span>
-            <span id="rootsVal" class="value c-
+<script>
+const $=id=>document.getElementById(id),cz=n=>Math.abs(n)<1e-9?0:n,fmt=n=>String(Number(cz(n).toFixed(2))),eq=(x,a,h,k)=>cz(a*(x-h)*(x-h)+k);
+function vForm(a,h,k){a=cz(a);h=cz(h);k=cz(k);if(!a)return'f(x) = '+fmt(k);const as=a===1?'':a===-1?'&minus;':(a<0?'&minus;'+fmt(-a):fmt(a)),sq=!h?'x<sup>2</sup>':h>0?'(x &minus; '+fmt(h)+')<sup>2</sup>':'(x + '+fmt(-h)+')<sup>2</sup>',ks=!k?'':k>0?' + '+fmt(k):' &minus; '+fmt(-k);return'f(x) = '+as+sq+ks}
+function sForm(a,h,k){a=cz(a);h=cz(h);k=cz(k);if(!a)return'f(x) = '+fmt(k);const b=cz(-2*a*h),c=cz(a*h*h+k),as=a===1?'':a===-1?'&minus;':(a<0?'&minus;'+fmt(-a):fmt(a));let r='f(x) = '+as+'x<sup>2</sup>';if(b)r+=(b>0?' + ':' &minus; ')+(Math.abs(b)===1?'':fmt(Math.abs(b)))+'x';if(c)r+=(c>0?' + ':' &minus; ')+fmt(Math.abs(c));return r}
+const sA=$('sA'),sH=$('sH'),sK=$('sK'),cv=$('cv'),ctx=cv.getContext('2d');
+let tgA=-2,tgH=1,tgK=5;
+function pill(c,txt,x,y,bg,bd,fg){c.font='bold 11px Segoe UI,system-ui,sans-serif';const w=c.measureText(txt).width+12,h=20,r=5;c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();c.fillStyle=bg;c.fill();c.strokeStyle=bd;c.lineWidth=1;c.stroke();c.fillStyle=fg;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,x+6,y+h/2+.5)}
+function draw(a,h,k){
+const wp=cv.parentElement,W=wp.clientWidth||640,H=wp.clientHeight||340,dpr=window.devicePixelRatio||1;
+cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);
+const p={t:22,r:20,b:28,l:36},pw=Math.max(10,W-p.l-p.r),ph=Math.max(10,H-p.t-p.b),xn=-10,xx=10,yn=-10,yx=14;
+const X=x=>p.l+((x-xn)/(xx-xn))*pw,Y=y=>p.t+((yx-y)/(yx-yn))*ph;
+ctx.fillStyle='#040814';ctx.fillRect(0,0,W,H);
+for(let g=xn;g<=xx;g++){const cx=X(g);ctx.beginPath();ctx.moveTo(cx,p.t);ctx.lineTo(cx,p.t+ph);ctx.strokeStyle=!g?'rgba(241,245,249,.78)':g%2===0?'rgba(148,163,184,.22)':'rgba(148,163,184,.08)';ctx.lineWidth=!g?1.8:1;ctx.stroke()}
+for(let g=yn;g<=yx;g++){const cy=Y(g);ctx.beginPath();ctx.moveTo(p.l,cy);ctx.lineTo(p.l+pw,cy);ctx.strokeStyle=!g?'rgba(241,245,249,.78)':g%2===0?'rgba(148,163,184,.22)':'rgba(148,163,184,.08)';ctx.lineWidth=!g?1.8:1;ctx.stroke()}
+ctx.font='10px Segoe UI,system-ui,sans-serif';ctx.fillStyle='#94a3b8';ctx.textAlign='center';ctx.textBaseline='top';
+for(let g=xn;g<=xx;g+=2)if(g)ctx.fillText(g,X(g),p.t+ph+6);
+ctx.textAlign='right';ctx.textBaseline='middle';
+for(let g=yn;g<=yx;g+=2)if(g)ctx.fillText(g,p.l-6,Y(g));
+ctx.fillStyle='#cbd5e1';ctx.font='bold 11px Segoe UI,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('x',p.l+pw-10,Y(0)-5);ctx.textBaseline='top';ctx.fillText('y',X(0)+6,p.t+2);
+ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();
+ctx.beginPath();ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(148,163,184,.5)';ctx.lineWidth=1.8;
+for(let x=xn,f=1;x<=xx+0.001;x+=.05){f?(ctx.moveTo(X(x),Y(x*x)),f=0):ctx.lineTo(X(x),Y(x*x))}ctx.stroke();ctx.setLineDash([]);
+if(a){const ax=X(h);ctx.beginPath();ctx.setLineDash([6,4]);ctx.strokeStyle='rgba(129,140,248,.85)';ctx.lineWidth=1.8;ctx.moveTo(ax,p.t);ctx.lineTo(ax,p.t+ph);ctx.stroke();ctx.setLineDash([])}
+const cc=!a?'#fbbf24':a>0?'#38bdf8':'#fb7185';$('lgC').style.borderTopColor=cc;
+ctx.beginPath();ctx.strokeStyle=cc;ctx.lineWidth=3;
+for(let x=xn,f=1;x<=xx+0.001;x+=.05){const px=X(x),py=Y(eq(x,a,h,k));f?(ctx.moveTo(px,py),f=0):ctx.lineTo(px,py)}ctx.stroke();
+if(a){const rhs=-k/a;if(rhs>1e-9){const rd=Math.sqrt(rhs);[h-rd,h+rd].forEach(rx=>{if(rx>=xn&&rx<=xx){ctx.beginPath();ctx.arc(X(rx),Y(0),4.8,0,Math.PI*2);ctx.fillStyle='#fbbf24';ctx.fill();ctx.strokeStyle='#020617';ctx.lineWidth=1.5;ctx.stroke()}})}}
+const yi=eq(0,a,h,k);
+if(yi>=yn&&yi<=yx&&(h!==0||!a)&&Math.abs(yi)>1e-6){ctx.beginPath();ctx.arc(X(0),Y(yi),3.8,0,Math.PI*2);ctx.fillStyle='#c084fc';ctx.fill();ctx.strokeStyle='#020617';ctx.lineWidth=1.2;ctx.stroke()}
+if(a){const vx=X(h),vy=Y(k);ctx.beginPath();ctx.arc(vx,vy,6,0,Math.PI*2);ctx.fillStyle='#34d399';ctx.fill();ctx.strokeStyle='#f8fafc';ctx.lineWidth=2;ctx.stroke();
+const al='x = '+fmt(h);ctx.font='bold 11px Segoe UI,system-ui,sans-serif';const aw=ctx.measureText(al).width+12;let ap=vx+6;if(ap+aw>p.l+pw-4)ap=vx-aw-6;pill(ctx,al,ap,p.t+8,'rgba(30,27,75,.92)','#818cf8','#c7d2fe');
+const vl='V('+fmt(h)+', '+fmt(k)+')',vw=ctx.measureText(vl).width+12,vp=Math.min(Math.max(vx-vw/2,p.l+4),p.l+pw-vw-4);let vy2=a>0?vy+12:vy-32;if(vy2<p.t+32)vy2=vy+12;if(vy2+20>p.t+ph-4)vy2=vy-32;pill(ctx,vl,vp,vy2,'rgba(6,78,59,.94)','#34d399','#a7f3d0')}
+ctx.restore()}
+function upd(){
+const a=parseFloat(sA.value),h=parseInt(sH.value,10),k=parseInt(sK.value,10);
+$('vA').textContent=fmt(a);$('vH').textContent=fmt(h);$('vK').textContent=fmt(k);
+$('eqV').innerHTML=vForm(a,h,k);$('eqS').innerHTML=sForm(a,h,k);$('dNote').style.display=a?'none':'block';
+if(!a){$('pV').textContent='N/A (linear)';$('pAx').textContent='N/A';$('pMM').textContent='Constant: y = '+fmt(k);$('pSh').textContent='Horizontal line (a = 0)';$('pR').textContent=k?'None':'All real x';$('pY').textContent='(0, '+fmt(k)+')'}
+else{$('pV').textContent='('+fmt(h)+', '+fmt(k)+')';$('pAx').textContent='x = '+fmt(h);$('pMM').textContent=(a>0?'Min: y = ':'Max: y = ')+fmt(k);const aa=Math.abs(a);$('pSh').textContent=(a>0?'Opens up':'Opens down (reflected)')+', '+(aa===1?'standard width':aa>1?'stretch (x'+fmt(aa)+')':'compression (x'+fmt(aa)+')');
+const rhs=-k/a;$('pR').textContent=rhs<-1e-9?'No real roots':Math.abs(rhs)<=1e-9?'x = '+fmt(h)+' (double)':'x = '+fmt(h-Math.sqrt(rhs))+', '+fmt(h+Math.sqrt(rhs));
+$('pY').textContent='(0, '+fmt(eq(0,a,h,k))+')'}
+[-2,-1,0,1,2].forEach((o,i)=>{const xv=h+o;$('tx'+(i+1)).textContent=!o&&a?'Vertex ('+fmt(xv)+')':'x = '+fmt(xv);$('ty'+(i+1)).textContent=fmt(eq(xv,a,h,k))});
+draw(a,h,k)}
+[sA,sH,sK].forEach(el=>el.addEventListener('input',upd));window.addEventListener('resize',upd);
+function rst(){sA.value=1;sH.value=0;sK.value=0;upd();$('cRes').textContent=''}
+function newCh(){const ao=[-3,-2,-1.5,-1,-.5,.5,1,1.5,2,3],ho=[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6],ca=parseFloat(sA.value),ch=parseInt(sH.value,10),ck=parseInt(sK.value,10);let tr=0;do{tgA=ao[Math.floor(Math.random()*ao.length)];tgH=ho[Math.floor(Math.random()*ho.length)];tgK=ho[Math.floor(Math.random()*ho.length)];tr++}while(tr<15&&tgA===ca&&tgH===ch&&tgK===ck);$('tA').textContent=fmt(tgA);$('tV').textContent='('+fmt(tgH)+', '+fmt(tgK)+')';$('cRes').textContent=''}
+function chkCh(){const a=parseFloat(sA.value),h=parseInt(sH.value,10),k=parseInt(sK.value,10),ao=Math.abs(a-tgA)<1e-9,vo=h===tgH&&k===tgK,r=$('cRes');if(ao&&vo){r.textContent='Exact match! Well done.';r.style.color='#34d399'}else if(vo){r.textContent='Vertex is correct! Now adjust parameter a.';r.style.color='#fbbf24'}else if(ao){r.textContent='Parameter a is correct! Now move the vertex (h, k).';r.style.color='#fbbf24'}else{r.textContent='Keep adjusting a, h, and k to match the target.';r.style.color='#fb7185'}}
+const Q=[
+{q:'1. The function f(x) = (x &minus; 3)<sup>2</sup> + 4 is a translation of y = x<sup>2</sup>. What are the coordinates of the vertex?',o:['A) (3, 4)','B) (&minus;3, 4)','C) (3, &minus;4)','D) (&minus;3, &minus;4)'],c:0,e:'In vertex form f(x) = (x &minus; h)<sup>2</sup> + k, h = 3 and k = 4, so the vertex is (3, 4).'},
+{q:'2. If the graph of y = x<sup>2</sup> is shifted 5 units to the left and 2 units down, which equation represents the result?',o:['A) f(x) = (x &minus; 5)<sup>2</sup> + 2','B) f(x) = (x + 5)<sup>2</sup> &minus; 2','C) f(x) = (x &minus; 2)<sup>2</sup> &minus; 5','D) f(x) = (x + 2)<sup>2</sup> + 5'],c:1,e:'Left 5 gives h = &minus;5, so (x &minus; (&minus;5)) = (x + 5), and down 2 gives k = &minus;2.'},
+{q:'3. What is the equation of the axis of symmetry for f(x) = (x + 4)<sup>2</sup> &minus; 7?',o:['A) x = 7','B) x = &minus;7','C) x = 4','D) x = &minus;4'],c:3,e:'The axis of symmetry passes through x = h. Since x + 4 = x &minus; (&minus;4), h = &minus;4, so x = &minus;4.'},
+{q:'4. A parabola has its vertex at (&minus;2, 6) and a = 1. Which equation represents it in vertex form?',o:['A) f(x) = (x &minus; 2)<sup>2</sup> + 6','B) f(x) = (x + 2)<sup>2</sup> + 6','C) f(x) = (x &minus; 6)<sup>2</sup> &minus; 2','D) f(x) = (x + 6)<sup>2</sup> + 2'],c:1,e:'Substituting (h, k) = (&minus;2, 6) gives (x &minus; (&minus;2))<sup>2</sup> + 6 = (x + 2)<sup>2</sup> + 6.'},
+{q:'5. How does g(x) = &minus;2(x &minus; 1)<sup>2</sup> + 5 transform from the parent function y = x<sup>2</sup>?',o:['A) Reflected over x-axis, stretched vertically by 2, shifted 1 right and 5 up','B) Reflected over y-axis, stretched vertically by 2, shifted 1 left and 5 up','C) Reflected over x-axis, compressed vertically by 2, shifted 1 right and 5 up','D) Opens upward, stretched vertically by 2, shifted 1 left and 5 up'],c:0,e:'a = &minus;2 reflects over the x-axis and stretches vertically by 2. With h = 1 and k = 5, it shifts 1 right and 5 up.'},
+{q:'6. A parabola has vertex (2, &minus;3) and passes through (4, 5). What is a in f(x) = a(x &minus; h)<sup>2</sup> + k?',o:['A) a = &minus;2','B) a = 1','C) a = 2','D) a = 4'],c:2,e:'Substitute (4, 5): 5 = a(4 &minus; 2)<sup>2</sup> &minus; 3 &rArr; 5 = 4a &minus; 3 &rArr; 8 = 4a &rArr; a = 2.'},
+{q:'7. For f(x) = &minus;3(x + 2)<sup>2</sup> + 12, what is the extreme value and how many real roots does it have?',o:['A) Minimum value of 12; 0 real roots','B) Maximum value of 12; 2 real roots','C) Maximum value of &minus;2; 2 real roots','D) Minimum value of &minus;2; 1 real root'],c:1,e:'Since a = &minus;3 &lt; 0, it opens downward with a maximum y = 12 at x = &minus;2. Since 12 &gt; 0, it crosses the x-axis twice (x = &minus;4 and x = 0).'}
+];
+let qi=0,st=[];
+const initS=()=>{st=Q.map(()=>({att:0,wr:[],lock:false,s:'unanswered'}))};
+const showB=()=>{$('qBody').style.display='block';$('qSum').style.display='none';$('qWarn').style.display='none'};
+function renderQ(){
+const it=Q[qi],cur=st[qi];
+$('qTxt').innerHTML=it.q;$('prevB').disabled=!qi;$('nextB').textContent=qi===Q.length-1?'Finish & Score':'Next →';
+const box=$('qOpt');box.innerHTML='';
+it.o.forEach((tx,i)=>{const b=document.createElement('button');b.className='ob';b.innerHTML=tx;if(cur.wr.includes(i)){b.classList.add('no');b.disabled=true}if(cur.lock){b.disabled=true;if(i===it.c)b.classList.add('ok')}b.onclick=()=>pick(i);box.appendChild(b)});
+const fb=$('qFb');
+if(cur.s==='unanswered'){fb.style.color='#94a3b8';fb.innerHTML='Select an option above (2 attempts per question; explanation unlocks after answering or 2nd try).'}
+else if(cur.s==='partial'){fb.style.color='#fbbf24';fb.innerHTML='Not quite right &mdash; <strong>1 attempt left</strong>. Double-check signs and formula, then try again.'}
+else if(cur.s==='correct'){fb.style.color='#34d399';fb.innerHTML='<strong>Correct on 1st try!</strong> '+it.e}
+else if(cur.s==='retry'){fb.style.color='#22d3ee';fb.innerHTML='<strong>Correct on 2nd try!</strong> '+it.e}
+else{fb.style.color='#fda4af';fb.innerHTML='<strong>2 attempts used.</strong> Correct answer: '+it.o[it.c]+'.<br><span style="color:#e2e8f0">Explanation: '+it.e+'</span>'}
+$('qWarn').style.display='none';
+const ds=$('dots');ds.innerHTML='';
+st.forEach((x,i)=>{const d=document.createElement('button');d.className='dot'+(x.s!=='unanswered'?' '+x.s:'')+(i===qi?' active':'');d.textContent=i+1;d.onclick=()=>{qi=i;showB();renderQ()};ds.appendChild(d)});
+const ans=st.filter(x=>x.lock).length,f1=st.filter(x=>x.s==='correct').length;
+$('sp').textContent='Answered: '+ans+' / '+Q.length+' · 1st-Try Score: '+f1+' / '+Q.length}
+function pick(i){const it=Q[qi],cur=st[qi];if(cur.lock||cur.wr.includes(i))return;cur.att++;if(i===it.c){cur.lock=true;cur.s=cur.att===1?'correct':'retry'}else{cur.wr.push(i);if(cur.att===1)cur.s='partial';else{cur.lock=true;cur.s='missed'}}renderQ()}
+function go(d){if(d<0&&qi>0){qi--;showB();renderQ()}else if(d>0){if(qi<Q.length-1){qi++;showB();renderQ()}else{const rem=[];st.forEach((x,i)=>{if(!x.lock)rem.push(i+1)});if(rem.length){const w=$('qWarn');w.style.display='block';w.innerHTML='Please complete all 7 questions before finishing. Unanswered: <span class="wj" id="wj"></span>';rem.forEach(n=>{const j=document.createElement('button');j.className='jb';j.textContent='Q'+n;j.onclick=()=>{qi=n-1;renderQ()};$('wj').appendChild(j)});return}showSum()}}}
+function showSum(){const f1=st.filter(x=>x.s==='correct').length,f2=st.filter(x=>x.s==='retry').length,f3=st.filter(x=>x.s==='missed').length,tot=Q.length,pc=Math.round(f1/tot*100);
+$('qBody').style.display='none';$('qSum').style.display='block';$('sumS').textContent=f1+' / '+tot+' ('+pc+'%)';$('st1').textContent=f1;$('st2').textContent=f2;$('st3').textContent=f3;
+const T=$('sumT'),M=$('sumM');if(f1>=6){T.textContent='Strong Mastery of Vertex Form & Transformations';T.style.color='#34d399';M.textContent='Excellent command of vertex coordinates, parameter a, and extreme values.'}else if(f1>=4){T.textContent='Good Progress — Review Missed Concepts';T.style.color='#22d3ee';M.textContent='Use Review Answers to inspect explanations for questions solved after the first try.'}else{T.textContent='Practice Complete — Keep Exploring';T.style.color='#fbbf24';M.textContent='Experiment with sliders a, h, and k above, then retry to strengthen accuracy.'}}
+function revQ(){qi=0;showB();renderQ()}
+function rstQ(){qi=0;initS();showB();renderQ()}
+initS();upd();renderQ();window.addEventListener('load',upd);
+</script>
+</body>
+</html>
